@@ -1,0 +1,11 @@
+<% if @post %>
+  <h1><%= @post.title %></h1>
+  <p><%= @post.description %></p>
+<% else %>
+  <h1>Posts</h1>
+  <ul>
+    <% @posts.each do |post| %>
+      <li><%= link_to post.title, post_path(post) %></li>
+    <% end %>
+  </ul>
+<% end %>
